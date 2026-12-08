@@ -1,0 +1,479 @@
+[
+  {
+    "id": "episode_013",
+    "title": "Draw the curtains",
+    "robot": "RoboCOIN / Galbot G1",
+    "duration": 29.8,
+    "instruction": "Galbot_G1_Pull the curtains_1",
+    "views": {
+      "main": "assets/cases/episode_013.main.mp4",
+      "left_wrist": "assets/cases/episode_013.left_wrist.mp4",
+      "right_wrist": "assets/cases/episode_013.right_wrist.mp4"
+    },
+    "poster": "assets/cases/episode_013.webp",
+    "tracks": [
+      {
+        "id": "gt",
+        "label": "GT",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 3.8666666666666667,
+            "instruction": "Advance the right arm forward toward the right curtain to establish contact for grasping.",
+            "lane": 0
+          },
+          {
+            "start_sec": 3.8666666666666667,
+            "end_sec": 11.966666666666667,
+            "instruction": "Grasp the right curtain with the right gripper, pull it toward the camera-right side, and release it.",
+            "lane": 0
+          },
+          {
+            "start_sec": 11.966666666666667,
+            "end_sec": 17.7,
+            "instruction": "Reposition toward the left side and extend the left arm forward toward the left curtain.",
+            "lane": 0
+          },
+          {
+            "start_sec": 17.7,
+            "end_sec": 25.233333333333334,
+            "instruction": "Grasp the left curtain with the left gripper, pull it toward the camera-left side, and release it.",
+            "lane": 0
+          },
+          {
+            "start_sec": 25.233333333333334,
+            "end_sec": 29.8,
+            "instruction": "Retract both arms and move backward away from the window into a resting position.",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "ours",
+        "label": "VAGA",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 4.2,
+            "instruction": "Move the body forward and use the right arm to reach and grasp the right curtain",
+            "lane": 0
+          },
+          {
+            "start_sec": 4.2,
+            "end_sec": 12.0,
+            "instruction": "Turn the body to the camera-right and use the right arm to pull the right curtain toward the camera-right and release it",
+            "lane": 0
+          },
+          {
+            "start_sec": 12.0,
+            "end_sec": 16.3,
+            "instruction": "Turn the body to the camera-left, retract the right arm, and use the left arm to reach and grasp the left curtain",
+            "lane": 0
+          },
+          {
+            "start_sec": 16.3,
+            "end_sec": 25.7,
+            "instruction": "Use the left arm to pull the left curtain toward the camera-left and release it",
+            "lane": 0
+          },
+          {
+            "start_sec": 25.7,
+            "end_sec": 29.8,
+            "instruction": "Retract both arms and move the body backward away from the window",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "refiner",
+        "label": "Refiner",
+        "segments": [
+          {
+            "start_sec": 3.5,
+            "end_sec": 12.5,
+            "instruction": "pull the right curtain",
+            "lane": 0
+          },
+          {
+            "start_sec": 16.0,
+            "end_sec": 24.5,
+            "instruction": "pull the left curtain",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "roboatom",
+        "label": "RoboAtom",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 11.066666666666666,
+            "instruction": "Pulls the left curtain.",
+            "lane": 0
+          },
+          {
+            "start_sec": 11.066666666666666,
+            "end_sec": 29.8,
+            "instruction": "Pulls the right curtain.",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "flora",
+        "label": "Flora",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 12.8,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 0,
+            "end_sec": 14.0,
+            "instruction": "",
+            "lane": 1
+          },
+          {
+            "start_sec": 12.8,
+            "end_sec": 25.0,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 12.8,
+            "end_sec": 26.0,
+            "instruction": "",
+            "lane": 2
+          },
+          {
+            "start_sec": 25.0,
+            "end_sec": 29.8,
+            "instruction": "",
+            "lane": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "episode_025",
+    "title": "Place a chair",
+    "robot": "Galaxea Open-World / R1 Lite",
+    "duration": 27.866666666666667,
+    "instruction": "chair push and place",
+    "views": {
+      "main": "assets/cases/episode_025.main.mp4",
+      "left_wrist": "assets/cases/episode_025.left_wrist.mp4",
+      "right_wrist": "assets/cases/episode_025.right_wrist.mp4"
+    },
+    "poster": "assets/cases/episode_025.webp",
+    "tracks": [
+      {
+        "id": "gt",
+        "label": "GT",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 7.4,
+            "instruction": "Move the left arm forward toward the chair back to position the left gripper against the left side of the chair back.",
+            "lane": 0
+          },
+          {
+            "start_sec": 7.4,
+            "end_sec": 15.466666666666667,
+            "instruction": "Move the right arm forward toward the chair back to contact and grip the right side of the chair back.",
+            "lane": 0
+          },
+          {
+            "start_sec": 15.466666666666667,
+            "end_sec": 18.733333333333334,
+            "instruction": "Drive the mobile base forward while holding the chair back to push the chair forward toward the table.",
+            "lane": 0
+          },
+          {
+            "start_sec": 18.733333333333334,
+            "end_sec": 23.866666666666667,
+            "instruction": "Use both arms to adjust and maintain hold on the chair back to place and align the chair in front of the table.",
+            "lane": 0
+          },
+          {
+            "start_sec": 23.866666666666667,
+            "end_sec": 27.866666666666667,
+            "instruction": "Release hold on the chair back and retract both arms backward away from the chair.",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "ours",
+        "label": "VAGA",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 7.533333333333333,
+            "instruction": "Use the left arm to reach forward toward the white chair and position the gripper on the left side of its backrest",
+            "lane": 0
+          },
+          {
+            "start_sec": 7.533333333333333,
+            "end_sec": 16.466666666666665,
+            "instruction": "Use the right arm to reach forward toward the white chair and grasp the right side of its backrest",
+            "lane": 0
+          },
+          {
+            "start_sec": 16.466666666666665,
+            "end_sec": 20.133333333333333,
+            "instruction": "Use the body, left arm, and right arm to move backward and pull the white chair away from the table",
+            "lane": 0
+          },
+          {
+            "start_sec": 20.133333333333333,
+            "end_sec": 23.8,
+            "instruction": "Use the right arm and left arm to release the white chair",
+            "lane": 0
+          },
+          {
+            "start_sec": 23.8,
+            "end_sec": 27.866666666666667,
+            "instruction": "Retract the left arm and right arm backward away from the white chair",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "refiner",
+        "label": "Refiner",
+        "segments": [
+          {
+            "start_sec": 2.0,
+            "end_sec": 8.5,
+            "instruction": "grasp the chair",
+            "lane": 0
+          },
+          {
+            "start_sec": 8.5,
+            "end_sec": 21.5,
+            "instruction": "push the chair towards the table",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "roboatom",
+        "label": "RoboAtom",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 16.266666666666666,
+            "instruction": "picks up the chair",
+            "lane": 0
+          },
+          {
+            "start_sec": 16.266666666666666,
+            "end_sec": 27.866666666666667,
+            "instruction": "hands over the chair to the human",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "flora",
+        "label": "Flora",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 4.3,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 4.3,
+            "end_sec": 7.2,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 7.2,
+            "end_sec": 21.0,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 21.0,
+            "end_sec": 24.8,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 24.5,
+            "end_sec": 27.866666666666667,
+            "instruction": "",
+            "lane": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "episode_038",
+    "title": "Pour water into a cup",
+    "robot": "RDT-1B / ALOHA",
+    "duration": 26.16,
+    "instruction": "Pick up the metal can, pour some water into the cup, then place the can back on the table.",
+    "views": {
+      "main": "assets/cases/episode_038.main.mp4",
+      "left_wrist": "assets/cases/episode_038.left_wrist.mp4",
+      "right_wrist": "assets/cases/episode_038.right_wrist.mp4"
+    },
+    "poster": "assets/cases/episode_038.webp",
+    "tracks": [
+      {
+        "id": "gt",
+        "label": "GT",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 4.72,
+            "instruction": "Use the right arm to move toward the green metal can, grasp it.",
+            "lane": 0
+          },
+          {
+            "start_sec": 4.72,
+            "end_sec": 8.64,
+            "instruction": "Re-open the right gripper, grasp the green metal can, and lift it vertically above the table surface.",
+            "lane": 0
+          },
+          {
+            "start_sec": 8.64,
+            "end_sec": 19.58,
+            "instruction": "Use the right arm to move the green metal can toward the cup on camera-left, tilt it over the cup rim, and pour water into the cup.",
+            "lane": 0
+          },
+          {
+            "start_sec": 19.58,
+            "end_sec": 26.16,
+            "instruction": "Use the right arm to return the green metal can upright, transport it toward camera-right, place it on the table surface, release it, and withdraw the gripper.",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "ours",
+        "label": "VAGA",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 4.96,
+            "instruction": "Use the right arm to reach for and grasp the green can on the table",
+            "lane": 0
+          },
+          {
+            "start_sec": 4.96,
+            "end_sec": 10.58,
+            "instruction": "Use the right arm to lift the green can and move it above the cup",
+            "lane": 0
+          },
+          {
+            "start_sec": 10.58,
+            "end_sec": 19.72,
+            "instruction": "Use the right arm to tilt the green can and pour water into the cup",
+            "lane": 0
+          },
+          {
+            "start_sec": 19.72,
+            "end_sec": 23.14,
+            "instruction": "Use the right arm to return the green can upright, place it on the table, and release it",
+            "lane": 0
+          },
+          {
+            "start_sec": 23.14,
+            "end_sec": 26.16,
+            "instruction": "Retract the right arm upward and away from the green can",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "refiner",
+        "label": "Refiner",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 8.0,
+            "instruction": "pick up the metal can",
+            "lane": 0
+          },
+          {
+            "start_sec": 8.0,
+            "end_sec": 21.0,
+            "instruction": "pour some water into the cup",
+            "lane": 0
+          },
+          {
+            "start_sec": 21.0,
+            "end_sec": 23.5,
+            "instruction": "place the can back on the table",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "roboatom",
+        "label": "RoboAtom",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 5.76,
+            "instruction": "Picks up the can.",
+            "lane": 0
+          },
+          {
+            "start_sec": 5.76,
+            "end_sec": 20.26,
+            "instruction": "Pours the water from the can into the cup.",
+            "lane": 0
+          },
+          {
+            "start_sec": 20.26,
+            "end_sec": 26.16,
+            "instruction": "Places the can on the table.",
+            "lane": 0
+          }
+        ]
+      },
+      {
+        "id": "flora",
+        "label": "Flora",
+        "segments": [
+          {
+            "start_sec": 0,
+            "end_sec": 8.0,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 8.0,
+            "end_sec": 20.8,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 20.8,
+            "end_sec": 23.4,
+            "instruction": "",
+            "lane": 0
+          },
+          {
+            "start_sec": 23.35,
+            "end_sec": 26.16,
+            "instruction": "",
+            "lane": 1
+          }
+        ]
+      }
+    ]
+  }
+]

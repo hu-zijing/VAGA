@@ -1,0 +1,88 @@
+{
+  "episodes": 150,
+  "subtasks": 712,
+  "videos": 407,
+  "duration_seconds": 4856.803333333333,
+  "bytes": 5542557878,
+  "datasets": {
+    "OpenXE": 9,
+    "RoboCOIN": 24,
+    "AgiBotWorld2026": 16,
+    "RDT-1B": 11,
+    "Galaxea-Open-World": 10,
+    "RoboMIND": 13,
+    "AgiBotWorld-Beta": 13,
+    "HABIT": 5,
+    "ABC-130K": 7,
+    "MolmoAct2": 7,
+    "RealSource_World": 4,
+    "DROID": 5,
+    "RH-20T": 26
+  },
+  "embodiments": {
+    "ALOHA": 14,
+    "Galaxea R1 Lite": 12,
+    "AgiBot G2A": 16,
+    "Realman RMC-AIDA-L": 5,
+    "AI2 AlphaBot 2": 5,
+    "Galbot G1": 6,
+    "Tianqin A2": 2,
+    "AgileX dual-arm": 11,
+    "AgiBot A2D gripper/tactile": 14,
+    "Dual Franka": 6,
+    "Dual-arm YAM": 11,
+    "Galaxea R1 Pro": 1,
+    "RS-02 dual-arm": 4,
+    "Franka/Panda single-arm": 10,
+    "KUKA + Robotiq 2F-85": 8,
+    "Flexiv + Dahuan AG-95": 10,
+    "Jaco2": 1,
+    "UR5 + Robotiq 2F-85": 4,
+    "UR5 (Berkeley; gripper unspecified)": 1,
+    "FANUC": 2,
+    "UR5 + WSG-50": 4,
+    "UR single-arm, unknown gripper": 3
+  },
+  "task_distribution": [
+    {
+      "category": "Grasping & transfer",
+      "count": 23
+    },
+    {
+      "category": "Packing & storage",
+      "count": 18
+    },
+    {
+      "category": "Assembly & wiring",
+      "count": 15
+    },
+    {
+      "category": "Opening, turning & pressing",
+      "count": 15
+    },
+    {
+      "category": "Textile & paper manipulation",
+      "count": 15
+    },
+    {
+      "category": "Pouring, scooping & filling",
+      "count": 13
+    },
+    {
+      "category": "Pushing & repositioning",
+      "count": 10
+    },
+    {
+      "category": "Wiping & washing",
+      "count": 10
+    },
+    {
+      "category": "Organizing & restocking",
+      "count": 9
+    },
+    {
+      "category": "Others",
+      "count": 22
+    }
+  ]
+}

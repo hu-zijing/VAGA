@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaga"
+version = "0.1.0"
+description = "VAGA-ABD inference and VAGA-Bench temporal evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+abd = ["torch>=2.4", "torchvision>=0.19", "numpy>=1.24", "av>=12", "einops>=0.7", "safetensors>=0.4", "huggingface-hub>=0.26"]
+
+[project.scripts]
+vaga-abd = "vaga_abd.cli:main"
+vaga-evaluate = "vaga_bench.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

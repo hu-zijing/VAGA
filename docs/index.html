@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAGA — Visual Action-Grounded Subtask Annotation</title>
+<meta name="description" content="VAGA grounds subtask supervision in robot actions. Explore the method, VAGA-Bench, and the VAGA-ABD boundary detector.">
+<meta name="theme-color" content="#16735d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<script defer src="assets/site.js?v=5"></script>
+<script defer src="assets/abd.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="#"><span class="brand-mark">▥</span> VAGA</a><nav aria-label="Main navigation"><a href="#method">Method</a><a href="#examples">Examples</a><a href="#benchmark">Benchmark</a><a href="#robot-learning"><span class="nav-expanded">Robot </span>Learning</a><a href="#abd"><span class="nav-expanded">Action </span>Boundaries</a></nav></header>
+<main id="main">
+<section class="hero wrap">
+<h1>VAGA<span class="title-dot">.</span></h1>
+<h2>Towards Scalable Subtask Supervision<br class="desktop-break"> for Robot Foundation Models</h2>
+<p class="authors">Zijing Hu<sup>1,2,*</sup><span>Fengda Zhang<sup>3,*</sup></span><span>Kesen Zhao<sup>2,3</sup></span><span>Jiachun Pan<sup>4</sup></span><span>Mingze Zhou<sup>1,2</sup></span><span>Weijia Wu<sup>4</sup></span><span>Kun Kuang<sup>1</sup></span></p>
+<p class="affiliations"><sup>1</sup> Zhejiang University <span><sup>2</sup> XIRRA AI</span><span><sup>3</sup> Nanyang Technological University</span><span><sup>4</sup> National University of Singapore</span></p>
+
+<div class="hero-links">
+<a class="button primary" data-link="paper" href="https://arxiv.org/abs/2612.xxxxx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>Paper</a>
+<a class="button" data-link="github" href="https://github.com/hu-zijing/VAGA" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="" width="20" height="20">Code</a>
+<a class="button" data-link="model" href="https://huggingface.co/zj-hu/VAGA-ABD" target="_blank" rel="noopener"><img src="assets/icons/huggingface.svg" alt="" width="22" height="22">Model</a>
+<a class="button" data-link="dataset" href="https://huggingface.co/datasets/zj-hu/VAGA-Bench" target="_blank" rel="noopener"><img src="assets/icons/huggingface.svg" alt="" width="22" height="22">Dataset</a>
+</div>
+
+</section>
+<section class="opening wrap" aria-label="Introduction">
+<p>Most existing robot datasets provide only episode-level instructions, lacking the temporally aligned subtask annotations needed to supervise high-level planning and subtask-conditioned action generation. We propose <strong>Visual Action-Grounded subtask Annotation (VAGA)</strong>: a two-stage process that segments robot videos into action events and then aggregates them into higher-level subtasks.</p>
+</section>
+<section class="teaser wrap paper-figure" aria-label="Method overview">
+
+<img src="assets/figures/cover_v2.webp" alt="Gripper and body motion signals, action events, and subtask timelines comparing VAGA with human annotations and other methods." fetchpriority="high" width="1757" height="1076">
+
+</section>
+<section class="section wrap intro" id="method">
+<div><h2>Visual Action-Grounded Annotation</h2></div>
+<div class="intro-copy"><p>Our key insight is that visual observations around changes in the motion patterns of individual robot body parts provide key evidence of task progress. VAGA detects visual signal changes to localize action event boundaries, then uses visual evidence from boundary frames to guide a VLM in aggregating action events into subtasks.</p></div>
+</section>
+<section class="wrap method-flow" aria-label="The VAGA method">
+<article><div class="flow-art signals-art" aria-hidden="true"><svg viewBox="0 0 260 65"><path d="M0 42 L30 42 L36 40 L42 43 L50 18 L80 16 L90 20 L98 44 L135 43 L148 35 L160 10 L183 15 L193 44 L260 44"/><path class="muted-wave" d="M0 23 L48 23 L60 40 L86 43 L105 22 L155 23 L171 40 L209 42 L226 22 L260 23"/></svg></div><h3>Action Event Segmentation</h3><p>We define action events in terms of basic motion patterns, such as moving, rotation, and gripper or finger opening and closing.</p></article>
+<article><div class="flow-art frame-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h3>Keyframe Extraction</h3><p>We include the first and last frames of each segment, nearby context, and additional frames within each segment. Following Refiner, we arrange these keyframes into timestamped contact sheets.</p></article>
+<article><div class="flow-art blocks-art" aria-hidden="true"><span></span><span></span><span></span></div><h3>Event-Guided Aggregation</h3><p>We instruct the VLM to aggregate these segments into subtasks rather than infer temporal boundaries directly from the timestamped contact sheets.</p></article>
+</section>
+<section class="section example-section" id="examples"><div class="wrap">
+<div class="section-heading"><div><h2>Subtask Annotations</h2><p class="section-description">The subtask timelines compare automatic predictions with human annotations (GT) for the same robot demonstrations. VAGA's subtask instructions specify which robot part acts on which object and what action it performs.</p></div></div>
+<div id="case-tabs" class="case-tabs" role="tablist" aria-label="Example episodes"></div>
+<div class="demo" id="demo" aria-busy="true">
+<div class="demo-header"><div><h3 id="case-title">Loading examples…</h3><p id="case-robot"></p></div><span class="timecode" id="timecode">0.00 / 0.00s</span></div>
+<div class="camera-grid"><div class="main-camera"><video id="main-video" controls playsinline preload="none"></video><span class="camera-label">MAIN VIEW</span></div><div class="wrist-stack"><div><video id="left-video" muted playsinline preload="none"></video><span class="camera-label">LEFT WRIST</span></div><div><video id="right-video" muted playsinline preload="none"></video><span class="camera-label">RIGHT WRIST</span></div></div></div>
+<div class="timeline-top"><span>SUBTASK TIMELINES</span><span>Click any interval to seek</span></div>
+<div id="timelines" class="timelines"></div>
+<div class="instruction-box"><span id="instruction-label">VAGA · CURRENT SUBTASK</span><p id="current-instruction">Choose an interval to inspect its instruction.</p></div>
+
+</div>
+
+</div></section>
+<section class="section wrap" id="benchmark">
+<div class="section-heading"><div><h2>VAGA-Bench</h2><p class="section-description">We construct VAGA-Bench to evaluate subtask annotations across different robot embodiments and task scenarios. The benchmark contains 150 episodes drawn from 13 open-source datasets. We manually annotate the subtasks in each episode and review the annotations to establish the ground truth for evaluation.</p></div></div>
+<div class="stats-strip"><div><strong>150</strong><span>episodes</span></div><div><strong>13</strong><span>source datasets</span></div><div><strong>22</strong><span>embodiment &amp; end-effector groups</span></div><div><strong>712</strong><span>human-annotated subtasks</span></div></div>
+<div class="bench-grid"><div class="task-panel"><h3>Task Distribution</h3><div id="task-bars" aria-label="Task proportions across the 150 benchmark episodes"></div><div class="task-axis" aria-hidden="true"><span></span><div><span>0%</span><span>10%</span><span>20%</span></div><span></span></div></div><div class="results-panel"><h3>Temporal annotation quality</h3><p>Scores (%)</p><div class="table-scroll"><table><thead><tr><th>Method</th><th>F1@0.3</th><th>F1@0.5</th><th>F1@0.7</th><th>mIoU</th></tr></thead><tbody>
+<tr><td>Direct VLM</td><td>67.30</td><td>51.23</td><td>27.98</td><td>36.50</td></tr>
+<tr><td>Refiner</td><td>68.92</td><td>48.86</td><td>25.89</td><td>38.11</td></tr>
+<tr><td>RoboAtom</td><td>74.39</td><td>59.71</td><td>32.46</td><td>48.85</td></tr>
+<tr><td>Flora</td><td>73.98</td><td>58.92</td><td>33.41</td><td>54.27</td></tr>
+<tr class="ours-row"><td>VAGA</td><td>77.02</td><td>65.57</td><td>39.10</td><td>64.51</td></tr>
+</tbody></table></div></div></div>
+</section>
+<section class="section downstream" id="robot-learning"><div class="wrap"><h2>Robot Learning with Subtask Supervision</h2><p class="section-description">We investigate whether VAGA annotations benefit robot learning. Specifically, we use VAGA annotations to supervise robot policy learning and world model learning.</p>
+<div class="research-result"><div class="result-text"><h3>Robot Policy Learning</h3><p>We use subtask annotations to train a high-level policy model that plans the current subtask, and a low-level VLA model that translates this subtask into robot actions.</p>
+<p>Across 500 evaluation episodes covering 50 tasks under clean and randomized conditions, VAGA achieves 39.0% overall task success, compared with 37.0% for Refiner, 35.6% for RoboAtom, and 35.4% for episode-level instructions.</p></div><figure class="paper-figure"><img src="assets/figures/vla_case.webp" loading="lazy" alt="Robot policy rollouts comparing VAGA, RoboAtom and Refiner, including dropped-bottle recovery and unfinished-can retrieval." width="1988" height="1313"></figure></div>
+<div class="research-result reverse"><figure class="paper-figure"><img src="assets/figures/wm_case.webp" loading="lazy" alt="Input, ground-truth end state, and world model predictions for different subtask instructions." width="2032" height="971"></figure><div class="result-text"><h3>World Model Learning</h3><p>We fine-tune a world model to predict a subtask's end state from a main-camera observation and its instruction, using each method's annotations with the same demonstrations and training settings.</p>
+<p>On 500 RoboTwin test episodes, each model is evaluated using its own annotation method's subtasks. A VLM judges whether each predicted image satisfies the subtask instruction. VAGA achieves 90.62% predicted subtask completion, compared with 88.69% for Refiner and 88.36% for RoboAtom.</p></div></div>
+</div></section>
+<section class="section wrap" id="abd">
+<div class="abd-intro"><div class="abd-copy"><h2>Learning to Detect Action Boundaries</h2><p class="section-description">We investigate whether a single model can learn to predict action boundaries directly from videos. Our Action Boundary Detector (VAGA-ABD) fuses features from the main and wrist views to predict frame-wise boundary probabilities. Local peaks above the threshold partition the video into action event segments for keyframe extraction.</p></div><figure class="abd-panel paper-figure"><img src="assets/figures/boundary_detector.webp" loading="lazy" alt="VAGA-ABD encodes each camera with shared weights, fuses view features, and predicts per-frame boundary probabilities." width="1918" height="942"></figure></div>
+
+
+<div class="demo abd-demo" id="abd-demo" aria-busy="true">
+<div class="demo-header"><h3 id="abd-case-title">Action Boundary Prediction</h3><span class="timecode" id="abd-timecode">0.00 / 27.00s</span></div>
+<div class="camera-grid"><div class="main-camera"><video id="abd-main-video" controls playsinline preload="metadata"></video><span class="camera-label">MAIN VIEW</span></div><div class="wrist-stack"><div><video id="abd-left-video" muted playsinline preload="metadata"></video><span class="camera-label">LEFT WRIST</span></div><div><video id="abd-right-video" muted playsinline preload="metadata"></video><span class="camera-label">RIGHT WRIST</span></div></div></div>
+<div class="abd-plot-heading"><span>Boundary probability</span><span>Threshold 0.2</span></div>
+<div class="abd-plot"><svg id="abd-chart" role="slider" tabindex="0" aria-label="Action boundary probability over time; select a time to seek" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"></svg></div>
+<div class="abd-event-heading">Predicted action events</div>
+<div class="abd-event-track" id="abd-events" aria-label="Predicted action event intervals"></div>
+<div class="abd-readout"><span id="abd-active-event"></span><span id="abd-active-score"></span></div>
+</div>
+</section>
+
+<section class="section wrap citation" id="citation"><div><h2>Citation</h2><p>If you find our work helpful, please consider citing our paper.</p></div><div class="bibtex-box"><button id="copy-citation" type="button">Copy BibTeX</button><pre id="bibtex">@misc{hu2026vaga,
+  title={VAGA: Towards Scalable Subtask Supervision
+         for Robot Foundation Models},
+  author={Hu, Zijing and Zhang, Fengda and Zhao, Kesen
+          and Pan, Jiachun and Zhou, Mingze
+          and Wu, Weijia and Kuang, Kun},
+  year={2026}
+}</pre><span id="copy-status" role="status"></span></div></section>
+</main>
+</body></html>
