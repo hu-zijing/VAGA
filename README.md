@@ -7,7 +7,7 @@
 [![Benchmark](https://img.shields.io/badge/Benchmark-VAGA--Bench-ffbd45?logo=huggingface)](https://huggingface.co/datasets/zj-hu/VAGA-Bench)
 
 <p align="center">
-  <img src="docs/assets/figures/cover_v2.webp" alt="Overview of VAGA" width="850">
+  <img src="docs/assets/figures/cover_v2.webp" alt="Overview of VAGA" width="90%">
 </p>
 
 ## Introduction
