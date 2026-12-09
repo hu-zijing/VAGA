@@ -1,6 +1,6 @@
 # VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.xxxxx-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.xxxxx)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.13611-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.13611)
 [![Code](https://img.shields.io/badge/Code-VAGA-181717?logo=github&logoColor=white)](https://github.com/hu-zijing/VAGA)
 [![Project page](https://img.shields.io/badge/Project_Page-VAGA-16735d)](https://hu-zijing.github.io/VAGA/)
 [![Model](https://img.shields.io/badge/Model-VAGA--ABD-ffbd45?logo=huggingface)](https://huggingface.co/zj-hu/VAGA-ABD)

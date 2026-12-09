@@ -3,5 +3,5 @@
   "model": "https://huggingface.co/zj-hu/VAGA-ABD",
   "dataset": "https://huggingface.co/datasets/zj-hu/VAGA-Bench",
   "release_status": "draft",
-  "paper": "https://arxiv.org/abs/2612.xxxxx"
+  "paper": "https://arxiv.org/abs/2612.13611"
 }
