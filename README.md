@@ -119,10 +119,10 @@ The visual and temporal backbones in `src/vaga_abd/_vendor/efficientgebd/` deriv
 ## Citation
 
 ```bibtex
-@misc{hu2026vaga,
+@article{hu2026vaga,
   title={VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models},
-  author={Hu, Zijing and Zhang, Fengda and Zhao, Kesen and Pan, Jiachun
-          and Zhou, Mingze and Wu, Weijia and Kuang, Kun},
+  author={Hu, Zijing and Zhang, Fengda and Zhao, Kesen and Pan, Jiachun and Zhou, Mingze and Wu, Weijia and Kuang, Kun},
+  journal={arXiv preprint arXiv:2612.13611},
   year={2026}
 }
 ```
